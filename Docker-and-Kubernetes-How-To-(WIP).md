@@ -56,4 +56,5 @@ So first we build the image. Go to the directory with the Dockerfile and run - `
 
 ## Additional Resources
 https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
+<br>
 https://spring.io/guides/topicals/spring-boot-docker/
