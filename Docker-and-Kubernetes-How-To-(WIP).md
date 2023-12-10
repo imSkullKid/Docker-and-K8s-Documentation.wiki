@@ -22,13 +22,38 @@ So the Dockerfile operates with specific keywords that act as commands to run. C
 - **WORKDIR**: Creates a directory that will act as the main application directory.
 - **COPY**: Copies desired files too the image.
 - **ARG**: will define a variable that can be used in and outside the Dockerfile. Inside, it allows you to create a placeholder argument for a parameter. Outside, it allows you to insert said parameter when running the `docker build` command.
--  **CMD and ENTRYPOINT** : These two commands have a similar purpose, they go at the end of the Dockerfile and will run a command when the container spins up to activate your application. You only need one of CMD or ENTRYPOINT. The  `ENTRYPOINT`  specifies a command that will always be executed when the container starts.
+- **EXPOSE**: This actually doesn't publish the port, but tells the user what port to publish during container building with the `-p` flag. 
+- The `EXPOSE` instruction informs Docker that the container listens on the specified network ports at runtime. You can specify whether the port listens on TCP or UDP, and the default is TCP if the protocol is not specified.
+-  **CMD and ENTRYPOINT**: These two commands have a similar purpose, they go at the end of the Dockerfile and will run a command when the container spins up to activate your application. You only need one of CMD or ENTRYPOINT. Simply put, the  `ENTRYPOINT`  specifies a command that will always be executed when the container starts.
 The  `CMD`  specifies arguments that will be fed to the  `ENTRYPOINT`. 
--  
+<br>
+These are going to be the commands you use most frequently, but if you have a different need, you can go to the [Dockerfile Reference Docs](https://docs.docker.com/engine/reference/builder/) to get a list of all commands in the Dockerfile. The Dockerfile I have in my repo looks like this:
+```
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+COPY pom.xml ./
+ARG JAR_FILE
+COPY ${JAR_FILE} app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]
+```
+So in this Dockerfile, we have 7 steps. 
+1. Pull in a base image, the `eclipse-temurin:17-jdk-alpine`
+2. Create a directory inside of the image called `/app`
+3. Copy the pom.xml to the base directory
+4. Create an argument called JAR_FILE which we can pass in during the build. (Alternatively, you can explicitly state the directory to get the jar with `dir/*.jar` with the asterisk being a wild card.
+5. Copy the `JAR_FILE` and rename it to the `app.jar`.
+6. Instructions for a user to expose the port for the container to listen to.
+7. Execute the command inside the container to start the application. 
 
+Now for the last step...
 
+# Building the Image and Container
 
+So first we build the image. Go to the directory with the Dockerfile and run - `docker build --build-arg JAR_FILE=target/*.jar -t newimage .` 
+This is where we provide the value for ${JAR_FILE}. After the image is created, you use the Docker run command like so: `docker run -p 8080:8080 newimage` with `-p` publishing the port. 
 
 
 ## Additional Resources
 https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
+https://spring.io/guides/topicals/spring-boot-docker/
