@@ -50,7 +50,8 @@ Now for the last step...
 
 # Building the Image and Container
 
-So first we build the image. Go to the directory with the Dockerfile and run - `docker build --build-arg JAR_FILE=target/*.jar -t newimage .`This is where we provide the value for ${JAR_FILE}. After the image is created, you use the Docker run command like so: `docker run -p 8080:8080 newimage` with `-p` publishing the port. After the container is running, go to `localhost:8080` in your browser to view the application in action. 
+So first we build the image. Go to the directory with the Dockerfile and run - `docker build --build-arg JAR_FILE=target/*.jar -t newimage .`This is where we provide the value for ${JAR_FILE}. After the image is created, you use the Docker run command like so: `docker run -p 8080:8080 newimage` with 
+ `-p` publishing the port. After the container is running, go to `localhost:8080` in your browser to view the application in action. 
 
 
 
