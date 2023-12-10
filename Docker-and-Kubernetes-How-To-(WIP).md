@@ -24,7 +24,7 @@ So the Dockerfile operates with specific keywords that act as commands to run. C
 - **ARG**: will define a variable that can be used in and outside the Dockerfile. Inside, it allows you to create a placeholder argument for a parameter. Outside, it allows you to insert said parameter when running the `docker build` command.
 - **EXPOSE**: This actually doesn't publish the port, but tells the user what port to publish during container building with the `-p` flag. 
 - The `EXPOSE` instruction informs Docker that the container listens on the specified network ports at runtime. You can specify whether the port listens on TCP or UDP, and the default is TCP if the protocol is not specified.
--  **CMD and ENTRYPOINT**: These two commands have a similar purpose, they go at the end of the Dockerfile and will run a command when the container spins up to activate your application. You only need one of CMD or ENTRYPOINT. Simply put, the  `ENTRYPOINT`  specifies a command that will always be executed when the container starts.
+-  **CMD and ENTRYPOINT** : These two commands have a similar purpose, they go at the end of the Dockerfile and will run a command when the container spins up to activate your application. You only need one of CMD or ENTRYPOINT. Simply put, the  `ENTRYPOINT`  specifies a command that will always be executed when the container starts.
 The  `CMD`  specifies arguments that will be fed to the  `ENTRYPOINT`. 
 <br>
 These are going to be the commands you use most frequently, but if you have a different need, you can go to the [Dockerfile Reference Docs](https://docs.docker.com/engine/reference/builder/) to get a list of all commands in the Dockerfile. The Dockerfile I have in my repo looks like this:
@@ -50,8 +50,8 @@ Now for the last step...
 
 # Building the Image and Container
 
-So first we build the image. Go to the directory with the Dockerfile and run - `docker build --build-arg JAR_FILE=target/*.jar -t newimage .` 
-This is where we provide the value for ${JAR_FILE}. After the image is created, you use the Docker run command like so: `docker run -p 8080:8080 newimage` with `-p` publishing the port. 
+So first we build the image. Go to the directory with the Dockerfile and run - `docker build --build-arg JAR_FILE=target/*.jar -t newimage .`This is where we provide the value for ${JAR_FILE}. After the image is created, you use the Docker run command like so: `docker run -p 8080:8080 newimage` with `-p` publishing the port. After the container is running, go to `localhost:8080` in your browser to view the application in action. 
+
 
 
 ## Additional Resources
