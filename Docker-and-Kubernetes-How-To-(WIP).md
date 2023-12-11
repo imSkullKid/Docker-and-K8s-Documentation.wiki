@@ -13,7 +13,7 @@ Once these are done, you can go to the [Docker Site](https://docs.docker.com/des
 
 ## The App's Dockerfile
 
-Now that you have Docker Desktop installed and working, we can look to getting the application ready for Containerizing.  If you don't have an application, for practice you can use my Spring Starter app in the repo by running: git clone https://github.com/imSkullKid/Docker-and-K8s-Documentation.git. In the base of your repository create a blank text file named "Dockerfile". The "D" can be lowercase but typically it's capitalized. 
+Now that you have Docker Desktop installed and working, we can look to getting the application ready for Containerizing.  If you don't have an application, for practice you can use my Spring Starter app in the repo by running: `git clone https://github.com/imSkullKid/Docker-and-K8s-Documentation.git`. In the project, you'll see the Dockerfile, which holds the commands that will be needed to create an image of your application. 
 
 ## Dockerfile
 
