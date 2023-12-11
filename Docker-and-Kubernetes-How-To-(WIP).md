@@ -7,9 +7,9 @@ Welcome to the Docker-and-K8s-Documentation wiki! This wiki is to provide a quic
 
 Before you can use Docker Desktop, the application that allows you to containerize your application, you need to do two things. 
 1. You need to have Virtualization and have it enabled on your machine. For me, it was turned off so I went into Bios and turned that on. This is needed for WSL 2. Which brings me to...
-2.  Install WSL 2: You can follow this link to a quick install [guide](https://learn.microsoft.com/en-us/windows/wsl/install)
+2.  Install WSL 2: You can follow this link to a quick install [guide](https://learn.microsoft.com/en-us/windows/wsl/install).
 
-Once these are done, you can go to https://docs.docker.com/desktop/install/windows-install/ to install Docker Desktop. You'll need to create an account but besides that, it should install no problem. 
+Once these are done, you can go to the [Docker Site](https://docs.docker.com/desktop/install/windows-install/) to install Docker Desktop. You'll need to create an account but besides that, it should install with no problem. 
 
 ## The App's Dockerfile
 
