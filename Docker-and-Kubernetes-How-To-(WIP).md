@@ -2,6 +2,8 @@
 
 Welcome to the Docker-and-K8s-Documentation wiki! This wiki is to provide a quick guide on how to Dockerize an application and how to deploy it to Kubernetes. This guide is going to focus on using Docker and Kubernetes with a Windows machine, in this case Windows 10. 
 
+## Docker and Containers
+Before we get started, let's talk about containers. They are essentially bite-size virtual machines, but they only have what's required for the purpose of the program. Docker is the tool that allows you to create, debug, and overall manage containers. This allows you to take an application, and deploy it in a way that is efficient and scalable. 
 
 ## Prerequisites
 
